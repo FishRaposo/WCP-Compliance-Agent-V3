@@ -437,3 +437,6 @@ Specific connectors: SFTP drops, ERP/HR API clients, direct DB read replicas.
 ## License
 
 [MIT](LICENSE) © 2026 Vinícius Raposo
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
