@@ -76,10 +76,10 @@ Mock mode runs the full UI and agent pipeline with fixture data — no database,
 git clone https://github.com/FishRaposo/WCP-Compliance-Agent-V3.git
 cd WCP-Compliance-Agent-V3
 
-# Frontend only (fixture data, no backend needed)
+## Frontend only (fixture data, no backend needed)
 cd frontend && npm ci && VITE_MOCK_API=true npm run dev
 
-# Agent with mock LLM (deterministic verdicts)
+## Agent with mock LLM (deterministic verdicts)
 cd agent && npm ci && LLM_MODE=mock npm run dev
 ```
 
@@ -88,10 +88,10 @@ cd agent && npm ci && LLM_MODE=mock npm run dev
 **Prerequisites:** Python 3.12+, Node.js 20+, PostgreSQL 16 (pgvector), Redis 7, Elasticsearch 8
 
 ```bash
-# Install system dependencies, native infra, and service dependencies
+## Install system dependencies, native infra, and service dependencies
 bash scripts/setup-wsl-native.sh
 
-# Check whether the machine is ready
+## Check whether the machine is ready
 bash scripts/check-install.sh
 ```
 
@@ -115,18 +115,18 @@ For the implementation gaps that remain beyond the portfolio MVP, see [V4 Remain
 ### V3 — Single Document Analysis
 
 ```bash
-# 1. Upload a WH-347 PDF for compliance analysis
+## 1. Upload a WH-347 PDF for compliance analysis
 curl -X POST http://localhost:3000/api/analyze-pdf \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -F "file=@WH347-submission.pdf"
 
-# Response includes: verdict, trust score, regulation citations, flag reasons
+## Response includes: verdict, trust score, regulation citations, flag reasons
 ```
 
 ### V4 — Contract and Payroll Management
 
 ```bash
-# 1. Create or import contracts
+## 1. Create or import contracts
 curl -X POST http://localhost:3000/api/contracts \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Content-Type: application/json" \
@@ -139,12 +139,12 @@ curl -X POST http://localhost:3000/api/contracts \
     "end_date": "2026-06-30"
   }'
 
-# 2. Bulk import contracts from CSV
+## 2. Bulk import contracts from CSV
 curl -X POST http://localhost:3000/api/contracts/bulk \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -F "file=@contracts_batch.csv"
 
-# 3. Bulk import payroll records for a contract as JSON
+## 3. Bulk import payroll records for a contract as JSON
 curl -X POST http://localhost:3000/api/payrolls/bulk \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Content-Type: application/json" \
@@ -163,22 +163,22 @@ curl -X POST http://localhost:3000/api/payrolls/bulk \
     }]
   }'
 
-# Or upload a CSV through the ingestion pipeline
+## Or upload a CSV through the ingestion pipeline
 curl -X POST http://localhost:3000/api/ingestion/bulk-upload \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -F "type=payroll_import" \
   -F "contract_id=abc-123" \
   -F "file=@payroll_april.csv"
 
-# 4. Monitor ingestion job status
+## 4. Monitor ingestion job status
 curl http://localhost:3000/api/ingestion/status/ingest-789 \
   -H "Authorization: Bearer $JWT_TOKEN"
 
-# 5. Query cross-contract analytics (DuckDB)
+## 5. Query cross-contract analytics (DuckDB)
 curl "http://localhost:3000/api/analytics/overview" \
   -H "Authorization: Bearer $JWT_TOKEN"
 
-# 6. Subscribe to real-time decision events (SSE)
+## 6. Subscribe to real-time decision events (SSE)
 curl -N http://localhost:3000/api/events/subscribe \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Accept: text/event-stream"
@@ -207,18 +207,18 @@ Jane Doe,PLUM,2025-04-25,44,48.50,2314.88,4,31.20
 Run these before committing or deploying:
 
 ```bash
-# Backend (cd backend)
+## Backend (cd backend)
 poetry run ruff check .                    # Lint (F401, F821, etc.)
 poetry run mypy src/                        # Strict typecheck
 poetry run pytest tests/unit -v             # Unit tests (no infra)
 
-# Agent (cd agent)
+## Agent (cd agent)
 npm run typecheck                           # tsc --noEmit
 npm run lint                                # eslint
 npm run build                               # Production bundle
 npm test                                    # vitest
 
-# Frontend (cd frontend)
+## Frontend (cd frontend)
 npm run typecheck                           # tsc -b
 npm run lint                                # eslint
 npm run build                               # Vite production build
