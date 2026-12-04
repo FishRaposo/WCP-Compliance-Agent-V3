@@ -1,3 +1,9 @@
+> **Archived.** This repository is kept as a historical reference and is no longer maintained.
+> For current work, see the [portfolio](https://fishraposo.github.io).
+> Current successor: **[WCP-Compliance-Agent-V5](https://github.com/FishRaposo/WCP-Compliance-Agent-V5)**.
+
+---
+
 # WCP Compliance Agent
 
 [![CI](https://github.com/FishRaposo/WCP-Compliance-Agent-V3/actions/workflows/ci.yml/badge.svg)](https://github.com/FishRaposo/WCP-Compliance-Agent-V3/actions/workflows/ci.yml)
